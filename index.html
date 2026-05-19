@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Architect | Enterprise Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Content Architect</h1>
+        
+        <div class="card">
+            <div class="input-group">
+                <label>Professional Name</label>
+                <input type="text" id="userName" placeholder="Enter your full name">
+            </div>
+            
+            <div class="category-selection">
+                <label><input type="radio" name="cat" value="tech" onclick="showOptions('tech')"><span>Tech</span></label>
+                <label><input type="radio" name="cat" value="non-tech" onclick="showOptions('non-tech')"><span>Non-Tech</span></label>
+                <label><input type="radio" name="cat" value="others" onclick="showOptions('others')"><span>Others</span></label>
+            </div>
+
+            <div id="subOptions" class="sub-options"></div>
+            
+            <div id="othersInput" class="hidden">
+                <div class="input-group">
+                    <label>Project Title</label>
+                    <input type="text" id="customTitle" placeholder="e.g. Portfolio Blueprint">
+                </div>
+                <button class="opt-btn" style="width:100%; margin-top:10px;" onclick="startInterview('Custom')">Initialize Custom Interview</button>
+            </div>
+        </div>
+
+        <div id="interviewArea" class="card hidden">
+            <h3 style="margin-top:0; color: #1e293b;">Data Collection</h3>
+            <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 25px;">Please provide brief context for each section to ensure high-accuracy generation.</p>
+            <div id="questionsContainer"></div>
+            <button class="generate-btn" onclick="generateFinalContent()">Generate Professional Content</button>
+        </div>
+
+        <div id="outputDisplay">
+            <button id="downloadBtn" class="download-btn hidden" onclick="downloadPDF()">
+                📥 Export to PDF Document
+            </button>
+            <div id="outContent"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
